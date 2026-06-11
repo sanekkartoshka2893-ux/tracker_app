@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Title Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="search-add">
+                    <input type="text" id="search-input" placeholder="Поиск по названию...">
+                    <button id="add-btn" title="Создать новую заметку">+</button>
+                </div>
+                <select id="status-filter">
+                    <option value="Все">Все статусы</option>
+                    <option value="Смотрю">Смотрю</option>
+                    <option value="Отложил">Отложил</option>
+                    <option value="Забросил">Забросил</option>
+                    <option value="Просмотрено">Просмотрено</option>
+                </select>
+            </div>
+            <ul id="notes-list"></ul>
+            <div class="sidebar-footer">
+                <button id="trash-btn" title="Режим удаления">🗑️</button>
+                <button id="delete-selected-btn" class="hidden">Удалить выбранные</button>
+            </div>
+        </aside>
+
+        <main class="main-panel">
+            <div id="empty-state" class="empty-state">Выберите заметку для просмотра или редактирования</div>
+            
+            <div id="note-editor" class="note-editor hidden">
+                <input type="text" id="note-title" class="title-input" placeholder="Название тайтла (напр. Реинкарнация безработного)">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Сезон</label>
+                        <input type="text" id="note-season" placeholder="сезон 1">
+                    </div>
+                    <div class="form-group">
+                        <label>Серия</label>
+                        <input type="text" id="note-episode" placeholder="серия 12">
+                    </div>
+                    <div class="form-group">
+                        <label>Таймкод</label>
+                        <input type="text" id="note-timecode" placeholder="05:34">
+                    </div>
+                    <div class="form-group">
+                        <label>Статус</label>
+                        <select id="note-status">
+                            <option value="Смотрю">Смотрю</option>
+                            <option value="Отложил">Отложил</option>
+                            <option value="Забросил">Забросил</option>
+                            <option value="Просмотрено">Просмотрено</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Ссылка на просмотр</label>
+                    <div class="url-group">
+                        <input type="url" id="note-url" placeholder="https://...">
+                        <a id="note-url-btn" href="#" target="_blank" class="btn disabled">Перейти к просмотру</a>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <span id="save-status"></span>
+                    <button id="save-btn" class="btn primary-btn">Сохранить изменения</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
